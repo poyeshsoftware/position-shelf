@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Position Shelf",
+  "description": "Keep chess and backgammon diagrams, notes and tags in an offline study notebook. Print positions or export a portable copy.",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "position-shelf@boardgammon.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "action": {
+    "default_title": "Open Position Shelf",
+    "default_icon": "icon.svg"
+  },
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "background": { "scripts": ["open.js"] }
+}

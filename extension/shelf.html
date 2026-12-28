@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Position Shelf</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img width="39" height="39" alt="" src="icon.svg" />
+      <h1>Position Shelf</h1>
+      <p>Local study notes</p>
+    </header>
+    <main>
+      <aside>
+        <h2>Notebook <span id="size"></span></h2>
+        <button id="new">New position</button
+        ><label
+          >Filter by title, notes or tag<input
+            type="search"
+            id="search"
+            maxlength="160"
+        /></label>
+        <ul id="shelf"></ul>
+        <details>
+          <summary>Backup &amp; restore</summary>
+          <p>
+            Saved in this Firefox profile. Export before removing the extension.
+            Imports merge new records without replacing existing notes.
+          </p>
+          <button id="backup">Export JSON</button
+          ><label
+            >Import backup<input
+              id="restore"
+              type="file"
+              accept=".json,application/json"
+          /></label>
+        </details>
+      </aside>
+      <article>
+        <form id="edit">
+          <div class="row">
+            <label
+              >Title<input
+                id="title"
+                maxlength="100"
+                required
+                placeholder="What changed after the exchange?" /></label
+            ><label
+              >Board<select id="type">
+                <option value="chess">Chess</option>
+                <option value="race">Backgammon</option>
+              </select></label
+            >
+          </div>
+          <label
+            ><span id="spec">Position</span
+            ><textarea
+              rows="2"
+              id="position"
+              maxlength="220"
+              required
+              spellcheck="false"
+            ></textarea>
+          </label>
+          <div class="tools">
+            <button id="sample" type="button">Load example</button>
+            <details>
+              <summary>Input guide</summary>
+              <p>
+                For chess enter FEN piece placement, rank 8 to rank 1, with or
+                without the other five FEN fields. Include both kings. This
+                checks syntax and basic piece limits, not move legality.
+              </p>
+              <p>
+                For backgammon enter White and Black stacks separated by a
+                slash. Both use the same point numbers. Use <code>6:3</code> for
+                three pieces on point 6 and <code>bar:1</code> for one on the
+                bar. A dash means no active pieces. Unlisted pieces are off.
+                White moves toward 1, Black toward 24.
+              </p>
+              <p>
+                Private window sessions may not retain notes. The page never
+                reads a game tab, runs an engine or sends a position anywhere.
+              </p>
+            </details>
+          </div>
+          <div id="paper">
+            <h2 id="printTitle"></h2>
+            <div id="board" aria-label="Diagram"></div>
+            <p id="caption"></p>
+            <p id="printData"></p>
+          </div>
+          <label
+            >Study note<textarea
+              id="notes"
+              rows="4"
+              maxlength="4000"
+              placeholder="Write the move you considered and the reply you missed."
+            ></textarea>
+          </label>
+          <label
+            >Tags<input
+              id="tags"
+              maxlength="200"
+              placeholder="endgame, opposition"
+          /></label>
+          <div class="tools">
+            <button type="submit" class="primary" id="save">
+              Save position</button
+            ><button type="button" id="flip">Rotate board</button
+            ><button type="button" id="print">Print sheet</button
+            ><button type="button" id="remove" hidden>Remove note</button>
+          </div>
+        </form>
+        <p role="status" id="status"></p>
+        <button id="undo" hidden>Undo removal</button>
+      </article>
+    </main>
+    <script src="format.js"></script>
+    <script src="shelf.js"></script>
+  </body>
+</html>

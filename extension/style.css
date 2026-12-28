@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #192e43;
+  background: #f3f1ea;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1120px;
+  padding: 1rem 2rem;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header h1 {
+  font: 2rem Georgia;
+  margin: 0;
+}
+header p {
+  margin-left: auto;
+}
+main {
+  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+}
+article,
+aside {
+  min-width: 0;
+  background: #fff;
+  padding: 1.35rem;
+  border: 1px solid #d5dad9;
+  border-radius: 8px;
+}
+article {
+  min-width: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #b9c5cc;
+  border-radius: 5px;
+  background: white;
+  max-width: 100%;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 0.22rem;
+}
+textarea {
+  resize: vertical;
+  font-size: 1rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+label * {
+  font-weight: 400;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:hover,
+button[aria-current="true"] {
+  background: #e2f0ef;
+}
+.primary,
+button.primary:hover {
+  background: #184e4c;
+  color: white;
+}
+button:disabled {
+  opacity: 0.55;
+}
+aside h2 {
+  margin-top: 0;
+  font: 1.45rem Georgia;
+}
+#new {
+  margin-bottom: 1.1rem;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+li button {
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.3rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+}
+.tools {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+#board {
+  display: grid;
+  max-width: 416px;
+  margin: 1.2rem auto 0.7rem;
+  border: 3px solid #142b39;
+  grid-template-columns: repeat(8, 1fr);
+}
+.square {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 4.1vw, 36px);
+  line-height: 1;
+  background: #fbebce;
+  color: #121d2c;
+  position: relative;
+}
+.square.dark {
+  background: #83ab9e;
+}
+.square small {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font: 10px system-ui;
+}
+#board.race {
+  max-width: 628px;
+  grid-template-columns: repeat(12, 1fr);
+}
+.point {
+  text-align: center;
+  background: #f1ece0;
+  padding: 1rem 0.1rem;
+  min-height: 90px;
+  font-size: clamp(0.65rem, 1.3vw, 1rem);
+  display: grid;
+  align-content: space-between;
+  gap: 1.4rem;
+}
+.point:nth-child(odd) {
+  background: #dde7e7;
+}
+.point:nth-child(6),
+.point:nth-child(18) {
+  border-right: 4px solid #182c38;
+}
+.point:nth-child(n + 13) {
+  border-top: 4px solid #182c38;
+}
+.point b {
+  font-variant-numeric: tabular-nums;
+}
+#caption,
+#status {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+#status {
+  color: #7b3424;
+  font-weight: 600;
+}
+#printTitle,
+#printData {
+  display: none;
+}
+#board:empty {
+  border: 0;
+}
+summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #bb581e;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  header,
+  main {
+    padding: 0.75rem;
+  }
+  main {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  article,
+  aside {
+    padding: 1rem;
+  }
+  ul {
+    max-height: 12rem;
+    overflow: auto;
+  }
+  header p {
+    display: none;
+  }
+  .row {
+    display: block;
+  }
+  .square small {
+    font-size: 8px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  aside,
+  header,
+  form > label,
+  .row,
+  .tools,
+  #status,
+  #undo {
+    display: none;
+  }
+  main,
+  article {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  #printTitle,
+  #printData {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #board {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+  #board.race {
+    max-width: 100%;
+  }
+  .square.dark {
+    border: 1px solid #555;
+  }
+  .square {
+    font-size: 28px;
+  }
+  .point {
+    border: 1px solid #333;
+  }
+}

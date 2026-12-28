@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "type": "chess",
+      "title": "Who gets e5?",
+      "position": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+      "tags": "pawn ending",
+      "notes": "Try the pawn push. What reply holds the draw?"
+    },
+    {
+      "type": "race",
+      "title": "A tempting hit",
+      "position": "8:1 12:1 / 5:2 6:1 11:2 14:2 15:2 16:2 20:2 22:2",
+      "tags": "two dice",
+      "notes": "Roll 1 and 2. Which play uses both dice?"
+    }
+  ]
+}
